@@ -1,3 +1,4 @@
+import path from 'node:path';
 import dotenv from 'dotenv';
 import express from 'express';
 import { pool } from '../db/client';
@@ -47,11 +48,23 @@ app.use('/dlq', dlqRouter);
 
 app.use(errorHandler);
 
-app.listen(port, () => {
-  console.log(`API server listening on port ${port}`);
-});
+if (isDirectRun()) {
+  app.listen(port, () => {
+    console.log(`API server listening on port ${port}`);
+  });
+}
 
 export { app };
+
+function isDirectRun(): boolean {
+  const entry = process.argv[1];
+  if (!entry) {
+    return false;
+  }
+
+  const entryName = path.basename(entry);
+  return entryName === 'server.ts' || entryName === 'server.js';
+}
 
 async function pingRedis(timeoutMs: number): Promise<string> {
   let timeout: NodeJS.Timeout | undefined;

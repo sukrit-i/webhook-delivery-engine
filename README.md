@@ -99,6 +99,12 @@ Then run the demo:
 npm run demo
 ```
 
+Run the unit tests with:
+
+```bash
+npm test
+```
+
 The demo talks to `http://localhost:3000` and `http://localhost:4001`. It covers idempotent ingestion, a successful `/webhook/ok` delivery, recovery from `/webhook/flaky` on attempt 3, timeout recording against `/webhook/slow`, and DLQ listing plus replay after `/webhook/fail`.
 
-Postgres applies `src/db/schema.sql` on first container start. Redis and Postgres publish ports `6379` and `5432`. Local Compose uses Postgres trust authentication, matching `DATABASE_URL` in `.env.example`.
+Postgres applies `src/db/schema.sql` on first container start. Redis publishes port `6379`. Postgres publishes host port `5433` by default so it can run beside a local PostgreSQL install on `5432`. Override the host port with `POSTGRES_HOST_PORT` if needed. Local Compose uses Postgres trust authentication, matching `DATABASE_URL` in `.env.example`.
