@@ -9,6 +9,7 @@
     "dev:worker": "tsx watch src/worker/index.ts",
     "dev:mock": "tsx watch src/mock/server.ts",
     "demo": "tsx src/scripts/demo.ts",
+    "test": "vitest run",
     "build": "tsc"
   },
   "engines": {
@@ -27,6 +28,7 @@
     "@types/node": "^26.6.12",
     "@types/pg": "^8.23.1",
     "tsx": "^4.23.16",
-    "typescript": "^7.1.2"
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
   }
 }
